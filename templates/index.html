@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval Prediction</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #243247;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(25, 45, 75, 0.10);
+        }
+        h1 { margin: 0 0 8px; text-align: center; color: #173b68; }
+        .subtitle { margin: 0 0 28px; text-align: center; color: #64748b; }
+        h2 {
+            margin: 24px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e3eaf2;
+            color: #24558a;
+            font-size: 18px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        label { font-size: 14px; font-weight: 600; }
+        input, select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            background: #fff;
+        }
+        input:focus, select:focus {
+            outline: 2px solid #bfdbfe;
+            border-color: #3978bd;
+        }
+        button {
+            display: block;
+            width: 100%;
+            margin-top: 28px;
+            padding: 13px;
+            border: 0;
+            border-radius: 7px;
+            background: #245f9e;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        button:hover { background: #194b80; }
+        .result {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 7px;
+            background: #eaf4ff;
+            color: #173b68;
+            text-align: center;
+            font-weight: 700;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 22px 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Loan Approval Prediction</h1>
+        <p class="subtitle">Enter the applicant and loan details to predict the loan status.</p>
+
+        <form action="/predict" method="post">
+            <h2>Applicant and Loan Details</h2>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="Age">Age</label>
+                    <input id="Age" type="number" name="Age" min="0" step="any" placeholder="Enter age" required>
+                </div>
+                <div class="field">
+                    <label for="Income">Annual Income</label>
+                    <input id="Income" type="number" name="Income" min="0" step="any" placeholder="Enter annual income" required>
+                </div>
+                <div class="field">
+                    <label for="Employee_Length">Employment Length (years)</label>
+                    <input id="Employee_Length" type="number" name="Employee_Length" min="0" step="any" placeholder="Enter employment length" required>
+                </div>
+                <div class="field">
+                    <label for="Loan_Amount">Loan Amount</label>
+                    <input id="Loan_Amount" type="number" name="Loan_Amount" min="0" step="any" placeholder="Enter loan amount" required>
+                </div>
+                <div class="field">
+                    <label for="Interest_Rate">Interest Rate (%)</label>
+                    <input id="Interest_Rate" type="number" name="Interest_Rate" min="0" step="any" placeholder="Enter interest rate" required>
+                </div>
+                <div class="field">
+                    <label for="Percent_Income">Loan Amount as % of Income</label>
+                    <input id="Percent_Income" type="number" name="Percent_Income" min="0" step="any" placeholder="Enter percentage of income" required>
+                </div>
+                <div class="field">
+                    <label for="Credit_History_Length">Credit History Length (years)</label>
+                    <input id="Credit_History_Length" type="number" name="Credit_History_Length" min="0" step="any" placeholder="Enter credit history length" required>
+                </div>
+            </div>
+
+            <h2>Additional Information</h2>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="Home_Ownership">Home Ownership</label>
+                    <input id="Home_Ownership" type="text" name="Home_Ownership" placeholder="e.g. RENT, OWN, MORTGAGE" required>
+                </div>
+                <div class="field">
+                    <label for="Loan_Intent">Loan Intent</label>
+                    <input id="Loan_Intent" type="text" name="Loan_Intent" placeholder="Enter loan purpose" required>
+                </div>
+                <div class="field">
+                    <label for="Loan_Grade">Loan Grade</label>
+                    <input id="Loan_Grade" type="text" name="Loan_Grade" placeholder="e.g. A, B, C" required>
+                </div>
+                <div class="field">
+                    <label for="Credit_Default">Credit Default</label>
+                    <input id="Credit_Default" type="text" name="Credit_Default" placeholder="Enter training data category" required>
+                </div>
+            </div>
+
+            <button type="submit">Predict Loan Status</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">{{ prediction_text }}</div>
+        {% endif %}
+    </main>
+</body>
+</html>
